@@ -165,41 +165,41 @@ function catOf(f){for(const k in CAT){if(CAT[k].includes(f))return k;}return "ot
 
 // Plan 7 días. Cada item: [alimVos, gVos, alimPareja, gPareja]  (pareja no come huevo → ya sustituido)
 const PLAN = [
- {k:"Día 1",f:"Lunes 27/07",tag:"Pádel 18-21h (solo vos)",m:{
-   "Desayuno":[["Avena",60,"Avena",45],["Banana",120,"Banana",100],["Huevo",100,"Yogur natural",200]],
-   "Almuerzo":[["Arroz cocido",200,"Arroz cocido",140],["Pollo cocido",200,"Pollo cocido",140],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",10,"Aceite oliva",8]],
-   "Merienda (vos: pre-pádel)":[["Banana",120,"Banana",100],["Pan integral",60,"Pan integral",40],["Queso Paraguay",30,"Queso Paraguay",20]],
-   "Cena (vos: post-pádel)":[["Pollo cocido",150,"Pollo cocido",110],["Papa cocida",200,"Papa cocida",150],["Zanahoria",100,"Zanahoria",80],["Aceite oliva",5,"Aceite oliva",5]]}},
- {k:"Día 2",f:"Martes 28/07",tag:"",m:{
-   "Desayuno":[["Huevo",150,"Yogur natural",200],["Pan integral",60,"Pan integral",40],["Manzana",150,"Manzana",150]],
-   "Almuerzo (guiso de fideo c/ carne)":[["Carne molida magra",180,"Carne molida magra",140],["Fideo cocido",200,"Fideo cocido",150],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",10,"Aceite oliva",8]],
-   "Merienda":[["Manzana",150,"Manzana",120],["Mani",25,"Mani",18]],
-   "Cena":[["Tilapia cocida",200,"Tilapia cocida",180],["Zapallo",150,"Zapallo",120],["Zanahoria",100,"Zanahoria",80],["Mandioca cocida",120,"Mandioca cocida",100],["Aceite oliva",5,"Aceite oliva",5]]}},
- {k:"Día 3",f:"Miércoles 29/07",tag:"",m:{
-   "Desayuno":[["Yogur natural",200,"Yogur natural",180],["Avena",55,"Avena",55],["Banana",120,"Banana",100],["Chia",12,"Chia",10]],
-   "Almuerzo (guiso de arroz c/ carne)":[["Carne molida magra",210,"Carne molida magra",160],["Arroz cocido",210,"Arroz cocido",150],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",8,"Aceite oliva",6]],
-   "Merienda":[["Huevo",100,"Queso Paraguay",40],["Manzana",150,"Manzana",120]],
-   "Cena (vos: tortilla / ella: pollo)":[["Huevo",150,"Pollo cocido",130],["Acelga",150,"Acelga",120],["Zapallo",120,"Zapallo",100],["Aceite oliva",8,"Aceite oliva",6]]}},
- {k:"Día 4",f:"Jueves 30/07",tag:"",m:{
-   "Desayuno":[["Avena",70,"Avena",50],["Huevo",100,"Yogur natural",200],["Banana",120,"Banana",120]],
-   "Almuerzo":[["Pollo cocido",230,"Pollo cocido",180],["Batata cocida",250,"Batata cocida",190],["Brocoli",150,"Brocoli",140],["Aceite oliva",10,"Aceite oliva",8]],
-   "Merienda":[["Yogur natural",200,"Yogur natural",180],["Manzana",150,"Manzana",120],["Mani",20,"Mani",18]],
-   "Cena (sopa)":[["Pollo cocido",120,"Pollo cocido",90],["Zapallo",150,"Zapallo",120],["Zanahoria",100,"Zanahoria",80],["Chaucha",100,"Chaucha",80]]}},
- {k:"Día 5",f:"Viernes 31/07",tag:"",m:{
-   "Desayuno":[["Huevo",150,"Queso Paraguay",50],["Pan integral",60,"Pan integral",40],["Papaya",150,"Papaya",120]],
-   "Almuerzo (poroto)":[["Poroto cocido",250,"Poroto cocido",200],["Arroz cocido",150,"Arroz cocido",120],["Carne magra cocida",80,"Carne magra cocida",60],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",8,"Aceite oliva",6]],
-   "Merienda":[["Manzana",150,"Manzana",120],["Mani",25,"Mani",15]],
-   "Cena":[["Pollo cocido",170,"Pollo cocido",120],["Papa cocida",200,"Papa cocida",150],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",5,"Aceite oliva",5]]}},
- {k:"Día 6",f:"Sábado 01/08",tag:"",m:{
-   "Desayuno (vos: panqueques / ella: avena c/ leche)":[["Avena",60,"Avena",45],["Huevo",100,"Leche entera",200],["Banana",120,"Banana",100]],
-   "Almuerzo":[["Carne magra cocida",180,"Carne magra cocida",160],["Mandioca cocida",200,"Mandioca cocida",180],["Ensalada mixta",200,"Ensalada mixta",200],["Aceite oliva",10,"Aceite oliva",8]],
-   "Merienda":[["Yogur natural",200,"Yogur natural",180],["Papaya",150,"Papaya",120]],
-   "Cena":[["Atun al agua",120,"Atun al agua",120],["Ensalada mixta",200,"Ensalada mixta",200],["Huevo",100,"Mandioca cocida",100],["Aceite oliva",8,"Aceite oliva",6]]}},
- {k:"Día 7",f:"Domingo 02/08",tag:"",m:{
-   "Desayuno":[["Yogur natural",200,"Yogur natural",150],["Avena",65,"Avena",55],["Manzana",150,"Manzana",120],["Chia",12,"Chia",10]],
-   "Almuerzo":[["Pollo cocido",240,"Pollo cocido",180],["Arroz cocido",240,"Arroz cocido",170],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",10,"Aceite oliva",8]],
-   "Merienda":[["Banana",140,"Banana",120],["Mani",25,"Mani",15]],
-   "Cena (vos: crema+huevo / ella: crema+pollo)":[["Zapallo",200,"Zapallo",150],["Zanahoria",100,"Zanahoria",80],["Huevo",100,"Pollo cocido",120],["Aceite oliva",5,"Aceite oliva",5]]}}
+ {k:"Día 1",f:"Lunes",tag:"Pádel 18-21h",m:{
+   "Desayuno":[["Avena",70,"Avena",70],["Huevo",150,"Huevo",150],["Banana",140,"Banana",140]],
+   "Almuerzo":[["Pollo cocido",190,"Pollo cocido",190],["Arroz cocido",210,"Arroz cocido",210],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",10,"Aceite oliva",10]],
+   "Merienda (pre-pádel ~17h)":[["Yogur natural",200,"Yogur natural",200],["Banana",120,"Banana",120],["Pan integral",50,"Pan integral",50]],
+   "Cena (post-pádel)":[["Pollo cocido",160,"Pollo cocido",160],["Papa cocida",220,"Papa cocida",220],["Zanahoria",100,"Zanahoria",100],["Aceite oliva",5,"Aceite oliva",5]]}},
+ {k:"Día 2",f:"Martes",tag:"",m:{
+   "Desayuno":[["Huevo",150,"Huevo",150],["Pan integral",70,"Pan integral",70],["Banana",120,"Banana",120]],
+   "Almuerzo":[["Carne magra cocida",180,"Carne magra cocida",180],["Fideo cocido",210,"Fideo cocido",210],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",10,"Aceite oliva",10]],
+   "Merienda":[["Yogur natural",200,"Yogur natural",200],["Manzana",150,"Manzana",150],["Mani",25,"Mani",25]],
+   "Cena":[["Tilapia cocida",190,"Tilapia cocida",190],["Batata cocida",210,"Batata cocida",210],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",5,"Aceite oliva",5]]}},
+ {k:"Día 3",f:"Miércoles",tag:"",m:{
+   "Desayuno":[["Yogur natural",200,"Yogur natural",200],["Avena",60,"Avena",60],["Banana",120,"Banana",120],["Mani",20,"Mani",20]],
+   "Almuerzo":[["Carne molida magra",190,"Carne molida magra",190],["Arroz cocido",210,"Arroz cocido",210],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",8,"Aceite oliva",8]],
+   "Merienda":[["Huevo",100,"Huevo",100],["Manzana",150,"Manzana",150],["Pan integral",40,"Pan integral",40]],
+   "Cena":[["Pollo cocido",190,"Pollo cocido",190],["Papa cocida",200,"Papa cocida",200],["Zapallo",150,"Zapallo",150],["Aceite oliva",5,"Aceite oliva",5]]}},
+ {k:"Día 4",f:"Jueves",tag:"",m:{
+   "Desayuno":[["Avena",70,"Avena",70],["Huevo",150,"Huevo",150],["Banana",140,"Banana",140]],
+   "Almuerzo":[["Pollo cocido",210,"Pollo cocido",210],["Batata cocida",230,"Batata cocida",230],["Brocoli",150,"Brocoli",150],["Aceite oliva",10,"Aceite oliva",10]],
+   "Merienda":[["Yogur natural",200,"Yogur natural",200],["Manzana",150,"Manzana",150],["Mani",25,"Mani",25]],
+   "Cena":[["Tilapia cocida",190,"Tilapia cocida",190],["Mandioca cocida",180,"Mandioca cocida",180],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",5,"Aceite oliva",5]]}},
+ {k:"Día 5",f:"Viernes",tag:"",m:{
+   "Desayuno":[["Huevo",150,"Huevo",150],["Pan integral",70,"Pan integral",70],["Papaya",150,"Papaya",150],["Banana",100,"Banana",100]],
+   "Almuerzo":[["Poroto cocido",220,"Poroto cocido",220],["Arroz cocido",180,"Arroz cocido",180],["Carne magra cocida",100,"Carne magra cocida",100],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",8,"Aceite oliva",8]],
+   "Merienda":[["Yogur natural",200,"Yogur natural",200],["Banana",120,"Banana",120],["Mani",20,"Mani",20]],
+   "Cena":[["Pollo cocido",180,"Pollo cocido",180],["Papa cocida",230,"Papa cocida",230],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",5,"Aceite oliva",5]]}},
+ {k:"Día 6",f:"Sábado",tag:"",m:{
+   "Desayuno":[["Avena",70,"Avena",70],["Huevo",150,"Huevo",150],["Banana",140,"Banana",140]],
+   "Almuerzo":[["Carne magra cocida",190,"Carne magra cocida",190],["Mandioca cocida",220,"Mandioca cocida",220],["Ensalada mixta",200,"Ensalada mixta",200],["Aceite oliva",10,"Aceite oliva",10]],
+   "Merienda":[["Yogur natural",200,"Yogur natural",200],["Papaya",150,"Papaya",150],["Mani",15,"Mani",15]],
+   "Cena":[["Atun al agua",120,"Atun al agua",120],["Papa cocida",200,"Papa cocida",200],["Huevo",100,"Huevo",100],["Ensalada mixta",200,"Ensalada mixta",200],["Aceite oliva",5,"Aceite oliva",5]]}},
+ {k:"Día 7",f:"Domingo",tag:"",m:{
+   "Desayuno":[["Yogur natural",200,"Yogur natural",200],["Avena",70,"Avena",70],["Banana",120,"Banana",120],["Mani",20,"Mani",20]],
+   "Almuerzo":[["Pollo cocido",210,"Pollo cocido",210],["Arroz cocido",210,"Arroz cocido",210],["Ensalada mixta",150,"Ensalada mixta",150],["Aceite oliva",10,"Aceite oliva",10]],
+   "Merienda":[["Banana",140,"Banana",140],["Manzana",150,"Manzana",150],["Mani",25,"Mani",25]],
+   "Cena":[["Zapallo",200,"Zapallo",200],["Pollo cocido",170,"Pollo cocido",170],["Papa cocida",180,"Papa cocida",180],["Aceite oliva",5,"Aceite oliva",5]]}}
 ];
 
 // Ejercicios: n=nombre, m=músculo, e=equipo, cue=técnica, alt=[ids alternativas]
