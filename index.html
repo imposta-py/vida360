@@ -109,6 +109,7 @@ th{color:var(--mut);font-weight:700}
   <div class="hrow">
     <div class="brand">🌎 Vida 360°<small>Portal personal · controles · rutinas · nutrición</small></div>
     <div class="spacer"></div>
+    <button class="iconbtn" id="cloudBtn" title="Sincronizar en la nube">☁️</button>
     <button class="iconbtn" id="themeBtn" title="Tema">🌓</button>
   </div>
   <nav class="tabs" id="tabs">
@@ -132,6 +133,26 @@ th{color:var(--mut);font-weight:700}
     <label class="btn sec sm" style="cursor:pointer">⬆️ Importar<input type="file" accept="application/json,.json" style="display:none" onchange="app.importData(this)"></label>
   </div>
   Vida 360° · tus datos se guardan en este dispositivo (este navegador) · hacé una copia cada tanto · v1.1
+</div>
+<div id="cloudPanel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="max-width:360px;width:100%;margin:0">
+    <div class="row"><h2 style="margin:0;color:var(--green)">☁️ Sincronización</h2><div style="flex:1"></div><button class="iconbtn" style="color:var(--mut)" onclick="app.cloudToggle()">✕</button></div>
+    <div class="small mut" id="cloudStat" style="margin:4px 0 10px">Sin conectar</div>
+    <div id="cloudOut">
+      <div class="small mut" style="margin-bottom:8px">Iniciá sesión con el <b>mismo email</b> en el celu y la PC para ver tus datos en todos lados.</div>
+      <label class="fld">Email</label><input id="ciEmail" type="email" autocomplete="username" placeholder="tu@email.com">
+      <label class="fld">Contraseña (6+ caracteres)</label><input id="ciPass" type="password" autocomplete="current-password" placeholder="••••••">
+      <div style="height:10px"></div>
+      <button class="btn" style="width:100%" onclick="app.cloudSignIn()">Iniciar sesión</button>
+      <div style="height:6px"></div>
+      <button class="btn sec sm" style="width:100%" onclick="app.cloudSignUp()">Crear cuenta nueva</button>
+    </div>
+    <div id="cloudIn" style="display:none">
+      <div class="small">Conectado como <b id="cloudEmail"></b></div>
+      <div class="small mut" style="margin:6px 0">Tus datos se sincronizan solos entre tus dispositivos. 🎉</div>
+      <button class="btn sec sm" onclick="app.cloudLogout()">Cerrar sesión</button>
+    </div>
+  </div>
 </div>
 <div class="flash" id="flash"></div>
 
@@ -285,7 +306,7 @@ function load(){
   try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);o.vos=o.vos||blankProfile();o.pareja=o.pareja||blankProfile();o.ex=o.ex||{};o.profile=o.profile||"vos";return o;}}catch(e){}
   return {profile:"vos",vos:blankProfile(),pareja:blankProfile(),ex:{}};
 }
-function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){flash("No se pudo guardar (¿modo privado?)");}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));if(window.VidaCloud&&window.VidaCloud.push)window.VidaCloud.push();}catch(e){flash("No se pudo guardar (¿modo privado?)");}}
 function P(){return S[S.profile];}           // datos del perfil actual
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 function weekKey(ds){const d=new Date(ds+"T00:00");const g=(d.getDay()+6)%7;d.setDate(d.getDate()-g);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -617,14 +638,93 @@ const app={
     if(next)document.documentElement.setAttribute("data-theme",next);else document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("v360theme",next);}catch(e){}},
   // COPIA DE SEGURIDAD
   exportData(){try{const data=localStorage.getItem(LS)||JSON.stringify(S);const blob=new Blob([data],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vida360-datos-"+todayStr()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);flash("✓ Copia exportada");}catch(e){flash("No se pudo exportar");}},
-  importData(input){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object")throw 0;if(!confirm("Esto REEMPLAZA los datos de este dispositivo por los de la copia. ¿Continuar?")){input.value="";return;}localStorage.setItem(LS,r.result);S=load();S.profile="vos";app.rerender();flash("✓ Datos importados");}catch(e){flash("Archivo inválido");}input.value="";};r.readAsText(f);}
+  importData(input){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object")throw 0;if(!confirm("Esto REEMPLAZA los datos de este dispositivo por los de la copia. ¿Continuar?")){input.value="";return;}localStorage.setItem(LS,r.result);S=load();S.profile="vos";app.rerender();flash("✓ Datos importados");}catch(e){flash("Archivo inválido");}input.value="";};r.readAsText(f);},
+  cloudStatus(t){var e=document.getElementById("cloudStat");if(e)e.textContent=t;},
+  cloudApplyRemote(j){try{JSON.parse(j);localStorage.setItem(LS,j);S=load();S.profile="vos";app.rerender();}catch(e){}},
+  cloudSignedIn(email){var o=document.getElementById("cloudOut"),i=document.getElementById("cloudIn"),em=document.getElementById("cloudEmail");if(o)o.style.display="none";if(i)i.style.display="block";if(em)em.textContent=email;},
+  cloudSignedOut(){var o=document.getElementById("cloudOut"),i=document.getElementById("cloudIn");if(o)o.style.display="block";if(i)i.style.display="none";app.cloudStatus("Sin conectar");},
+  cloudToggle(){var p=document.getElementById("cloudPanel");if(p)p.style.display=(p.style.display==="flex")?"none":"flex";},
+  cloudSignIn(){if(!window.VidaCloud||!window.VidaCloud.ready){app.cloudStatus("Sin conexión (abrí la app desde la URL, no el archivo local)");return;}var e=document.getElementById("ciEmail").value.trim(),p=document.getElementById("ciPass").value;app.cloudStatus("Entrando…");window.VidaCloud.signIn(e,p).catch(function(err){app.cloudStatus(app.fbErr(err));});},
+  cloudSignUp(){if(!window.VidaCloud||!window.VidaCloud.ready){app.cloudStatus("Sin conexión (abrí la app desde la URL, no el archivo local)");return;}var e=document.getElementById("ciEmail").value.trim(),p=document.getElementById("ciPass").value;if(p.length<6){app.cloudStatus("La contraseña necesita 6+ caracteres");return;}app.cloudStatus("Creando cuenta…");window.VidaCloud.signUp(e,p).catch(function(err){app.cloudStatus(app.fbErr(err));});},
+  cloudLogout(){if(window.VidaCloud&&window.VidaCloud.signOut)window.VidaCloud.signOut();},
+  fbErr(err){var c=(err&&err.code)||"";if(c.indexOf("invalid-cred")>=0||c.indexOf("wrong-password")>=0||c.indexOf("user-not-found")>=0)return "Email o contraseña incorrectos";if(c.indexOf("email-already")>=0)return "Ese email ya tiene cuenta: iniciá sesión";if(c.indexOf("invalid-email")>=0)return "Email inválido";if(c.indexOf("weak-password")>=0)return "Contraseña muy débil (mínimo 6)";if(c.indexOf("network")>=0)return "Sin internet";if(c.indexOf("operation-not-allowed")>=0)return "Falta habilitar Email/Contraseña en Firebase";return "Error: "+c;}
 };
 /* ===== init ===== */
 document.getElementById("tabs").addEventListener("click",e=>{if(e.target.dataset.v)app.show(e.target.dataset.v);});
+document.getElementById("cloudBtn").addEventListener("click",app.cloudToggle);
 document.getElementById("themeBtn").addEventListener("click",app.toggleTheme);
 try{const t=localStorage.getItem("v360theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}
 viewHoy();
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCAC2xUjDJARmp3YHYvjhU2FhG-cQ_qa6Y",
+  authDomain: "vida360-803d6.firebaseapp.com",
+  projectId: "vida360-803d6",
+  storageBucket: "vida360-803d6.firebasestorage.app",
+  messagingSenderId: "565169786540",
+  appId: "1:565169786540:web:d3a6ce81e9caccc41e9909"
+};
+try {
+  const fbApp = initializeApp(firebaseConfig);
+  const auth = getAuth(fbApp);
+  const db = getFirestore(fbApp);
+  const LS = "vida360_portal_v1";
+  const clientId = Math.random().toString(36).slice(2);
+  let curUser = null, unsub = null, lastRemote = 0;
+  const A = () => window.app || {};
+  const st = (t) => { if (A().cloudStatus) A().cloudStatus(t); };
+  window.VidaCloud = {
+    ready: true,
+    signIn: (e, p) => signInWithEmailAndPassword(auth, e, p),
+    signUp: (e, p) => createUserWithEmailAndPassword(auth, e, p),
+    signOut: () => signOut(auth),
+    push: async () => {
+      if (!curUser) return;
+      try {
+        const data = localStorage.getItem(LS) || "{}";
+        const ts = Date.now();
+        await setDoc(doc(db, "users", curUser.uid), { data, updatedAt: ts, by: clientId });
+        lastRemote = ts; st("☁️ Guardado en la nube");
+      } catch (err) { st("⚠️ No se pudo guardar en la nube"); }
+    }
+  };
+  onAuthStateChanged(auth, async (user) => {
+    curUser = user;
+    if (unsub) { unsub(); unsub = null; }
+    if (user) {
+      if (A().cloudSignedIn) A().cloudSignedIn(user.email);
+      st("☁️ Conectado, sincronizando…");
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists() && snap.data() && snap.data().data) {
+          lastRemote = snap.data().updatedAt || 0;
+          if (A().cloudApplyRemote) A().cloudApplyRemote(snap.data().data);
+        } else {
+          await window.VidaCloud.push();
+        }
+        st("☁️ Sincronizado");
+      } catch (err) { st("⚠️ " + ((err && err.code) || "error de sync")); }
+      unsub = onSnapshot(doc(db, "users", user.uid), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (!d || d.by === clientId) return;
+        if ((d.updatedAt || 0) <= lastRemote) return;
+        lastRemote = d.updatedAt || 0;
+        if (d.data && A().cloudApplyRemote) { A().cloudApplyRemote(d.data); st("☁️ Actualizado desde otro dispositivo"); }
+      });
+    } else {
+      if (A().cloudSignedOut) A().cloudSignedOut();
+    }
+  });
+} catch (err) {
+  window.VidaCloud = { ready: false };
+  console.warn("Firebase no disponible:", err);
+}
 </script>
 </body>
 </html>
